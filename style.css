@@ -1,0 +1,55 @@
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;background:#0d1b2a;font-family:'Fredoka',system-ui,sans-serif;color:#fff}
+body{display:grid;place-items:center}
+#app{position:relative;touch-action:none;overflow:hidden;border-radius:14px;box-shadow:0 0 60px #000a}
+canvas{display:block;width:100%;height:100%}
+
+/* HUD */
+#hud{position:absolute;inset:0;pointer-events:none;padding:10px 14px;display:flex;justify-content:space-between;align-items:flex-start;transition:opacity .3s}
+#hud.hide{opacity:0}
+.col{display:grid;gap:6px;justify-items:start}
+.chip{background:#0a1a3a88;backdrop-filter:blur(6px);border:1px solid #fff3;border-radius:14px;padding:4px 14px;font:600 16px 'Fredoka',sans-serif;color:#fff;box-shadow:0 4px 14px #0004}
+#sc{font-size:30px;margin-right:8px}
+#hi{opacity:.7}
+.btns{display:flex;gap:6px}
+.btns .chip{pointer-events:auto;cursor:pointer;font-size:18px;transition:transform .15s}
+.btns .chip:active{transform:scale(.9)}
+#pw{display:grid;gap:4px}
+.pwc{font-size:14px;padding:2px 10px;border-radius:12px;background:#ffd43b;color:#3a2a00;font-weight:700;animation:pop .3s}
+#cb{position:absolute;left:0;right:0;text-align:center;top:14px;font-size:34px;font-weight:700;color:#ffd43b;text-shadow:0 3px 0 #a15c00,0 0 18px #ffb300;opacity:0;transition:opacity .2s}
+#cb.on{opacity:1;animation:beat .35s}
+
+/* Painéis */
+#ui{position:absolute;inset:0;display:none;place-items:center;background:radial-gradient(#0a1a3acc,#050b1fe6);backdrop-filter:blur(5px)}
+#ui.on{display:grid}
+.pn{width:min(92%,450px);max-height:94%;overflow:auto;padding:20px;border-radius:26px;display:grid;gap:12px;text-align:center;background:linear-gradient(160deg,#ffffff2b,#ffffff0e);border:1px solid #fff4;box-shadow:0 20px 60px #0008;animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
+h1{font-size:clamp(34px,9vh,56px);line-height:1;letter-spacing:2px;text-shadow:0 4px 0 #0006}
+h1 b{display:block;background:linear-gradient(90deg,#7dff4f,#ffd43b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #0a5a00)}
+h2{font-size:26px;display:flex;justify-content:space-between;align-items:center}
+h2 span{font-size:18px;color:#ffd43b}
+.sub{font-size:18px;opacity:.9}
+small{opacity:.7;font-size:13px;display:block}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bt{font:700 17px 'Fredoka',sans-serif;color:#3a2a00;padding:10px 20px;border:0;border-radius:40px;cursor:pointer;background:linear-gradient(#ffe066,#ffb300);box-shadow:0 5px 0 #a15c00,0 8px 18px #0006;transition:transform .12s,box-shadow .12s,filter .12s}
+.bt:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.bt:active{transform:translateY(4px);box-shadow:0 1px 0 #a15c00}
+.bt:disabled{filter:grayscale(.9) brightness(.7);cursor:not-allowed;transform:none}
+.big{font-size:26px;padding:14px 30px;background:linear-gradient(#8cff5a,#25b800);color:#053a00;box-shadow:0 6px 0 #0d6b00,0 10px 24px #0006;animation:beat 1.4s infinite}
+.glow{animation:glow 1.2s infinite}
+.list{display:grid;gap:8px;text-align:left}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:#0a1a3a77;border:1px solid #fff2}
+.it>div{flex:1}
+.it .bt{font-size:14px;padding:6px 14px;min-width:84px}
+.bar{height:8px;border-radius:8px;background:#fff3;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7dff4f,#ffd43b);border-radius:8px}
+.ok{opacity:.65}
+.score{font-size:60px;font-weight:700;line-height:1;color:#ffd43b;text-shadow:0 4px 0 #a15c00}
+.rec{color:#7dff4f;font-weight:700;animation:beat .6s infinite}
+#toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 20px;border-radius:30px;background:#000b;border:1px solid #fff4;font-weight:600;animation:pop .3s;pointer-events:none}
+
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes beat{50%{transform:scale(1.08)}}
+@keyframes glow{50%{box-shadow:0 5px 0 #a15c00,0 0 26px #ffd43b}}
+#cb.on{animation:beat .35s}
+#cb{transition:opacity .2s}
+@media(max-height:420px){.pn{padding:12px;gap:8px}.big{font-size:20px;padding:10px 24px}small{font-size:11px}.score{font-size:44px}}

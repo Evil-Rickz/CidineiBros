@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d1b2a">
+<title>Cidinei Bros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" width="900" height="450"></canvas>
+  <div id="hud" class="hide">
+    <div class="col">
+      <div class="chip"><b id="sc">0</b><small id="hi"></small></div>
+      <div class="chip" id="co">🪙 0</div>
+      <div id="pw"></div>
+    </div>
+    <div id="cb"></div>
+    <div class="btns">
+      <button class="chip" data-a="pause" aria-label="Pausar">⏸</button>
+      <button class="chip" data-a="mute" id="mt" aria-label="Som">🔊</button>
+    </div>
+  </div>
+  <div id="ui"></div>
+</div>
+</body>
+</html>
